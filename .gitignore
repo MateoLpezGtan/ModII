@@ -8,6 +8,7 @@ node_modules/
 .env
 .env.*
 !.env.example
+*.local
 
 # Logs
 logs/
@@ -26,10 +27,14 @@ out/
 .output/
 .turbo/
 .vite/
+.astro/
+storybook-static/
 
-# Coverage
+# Coverage / testing
 coverage/
 .nyc_output/
+playwright-report/
+test-results/
 
 # Caches
 .cache/
@@ -48,25 +53,12 @@ Thumbs.db
 
 # IDEs / editors
 .idea/
-.vscode/*
-!.vscode/settings.json
-!.vscode/extensions.json
-!.vscode/tasks.json
-!.vscode/launch.json
-
-# Local configuration
-*.local
-
-# Testing
-playwright-report/
-test-results/
-
-# Storybook
-storybook-static/
+.vscode/
 
 # Misc
 *.pid
 *.seed
 
-# Baileys shi
+# Baileys
 auth_info_baileys/
+
