@@ -67,3 +67,6 @@ storybook-static/
 # Misc
 *.pid
 *.seed
+
+# Baileys shi
+auth_info_baileys/
