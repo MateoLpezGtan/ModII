@@ -1,7 +1,19 @@
 ---
-import BaseLayout from "@/layouts/base.astro";
+import BaseLayout from '@/layouts/base.astro';
+import ButtonsLayout from '@/layouts/buttons.astro';
 ---
 
 <BaseLayout>
-  <h1>test</h1>
+  <main>
+    <ButtonsLayout />
+  </main>
 </BaseLayout>
+
+<style>
+main {
+  min-height: 100vh;
+
+  display: grid;
+  place-items: center;
+}
+</style>
