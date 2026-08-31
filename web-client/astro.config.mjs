@@ -3,6 +3,8 @@ import path from 'path';
 
 import svelte from '@astrojs/svelte';
 
+import node from '@astrojs/node';
+
 export default defineConfig({
   vite: {
     resolve: {
@@ -13,4 +15,8 @@ export default defineConfig({
   },
 
   integrations: [svelte()],
+
+  adapter: node({
+    mode: 'standalone',
+  }),
 });
