@@ -1,38 +1,49 @@
 <script>
-  let { key, text, onclick, color } = $props();
+  let { key, text, color } = $props();
 
   let active = $state(false);
   let timeout;
 
+  async function sendMessage() {
+    const response = await fetch("http://localhost:3000/messages", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        to: "573150022050",
+        message: text
+      })
+    });
+
+    if (!response.ok) {
+      throw new Error(`Error enviando mensaje: ${response.status}`);
+    }
+  }
+
+  async function trigger() {
+    clearTimeout(timeout);
+    active = false;
+
+    await sendMessage();
+  }
+
   function handleKeyPress() {
-    if (!active) {
-      active = true;
-
-      timeout = setTimeout(() => {
-        active = false;
-      }, 3000);
-
+    if (active) {
+      trigger();
       return;
     }
 
-    clearTimeout(timeout);
-    active = false;
+    active = true;
 
-    alert("hola");
-  }
-
-  function handleClick() {
-    clearTimeout(timeout);
-    active = false;
-
-    alert("hola");
+    timeout = setTimeout(() => {
+      active = false;
+    }, 3000);
   }
 
   $effect(() => {
     function handleKeydown(event) {
-      if (event.key === key) {
-        handleKeyPress();
-      }
+      if (event.key === key) handleKeyPress();
     }
 
     window.addEventListener("keydown", handleKeydown);
@@ -45,10 +56,11 @@
 </script>
 
 <button
-  class:active
   class="word-button"
-  style={`--button-color: var(--color${color}); --button-dark-color: var(--dark-color${color});`}
-  onclick={handleClick}
+  class:active
+  style:--button-color={`var(--color${color})`}
+  style:--button-dark-color={`var(--dark-color${color})`}
+  onclick={trigger}
 >
   <span class="key">{key}</span>
   <span class="text">{text}</span>
