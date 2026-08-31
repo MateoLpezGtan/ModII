@@ -44,22 +44,6 @@ export async function connectToWhatsApp() {
 
     sock.ev.on('creds.update', saveCreds)
 
-    sock.ev.on('messages.upsert', async (event) => {
-        if (event.type !== 'notify') return
-
-        for (const m of event.messages) {
-            if (m.key.fromMe) continue
-
-            console.log(JSON.stringify(m, undefined, 2))
-
-            if (!m.key.remoteJid) continue
-
-            await sock?.sendMessage(m.key.remoteJid, {
-                text: 'Hello from Baileys!'
-            })
-        }
-    })
-
     return sock
 }
 
