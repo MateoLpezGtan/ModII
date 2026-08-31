@@ -1,17 +1,17 @@
 <script>
-  let { key, text, color } = $props();
+  let { key, text, color, phone } = $props();
 
   let active = $state(false);
   let timeout;
 
   async function sendMessage() {
-    const response = await fetch("http://localhost:3000/messages", {
+    const response = await fetch("http://localhost:3012/messages", {
       method: "POST",
       headers: {
         "Content-Type": "application/json"
       },
       body: JSON.stringify({
-        to: "573150022050",
+        to: phone,
         message: text
       })
     });
@@ -70,7 +70,7 @@
   .word-button {
     position: relative;
 
-    width: 100%;
+    width: 250px;
     aspect-ratio: 1 / 1;
     max-height: 180px;
 

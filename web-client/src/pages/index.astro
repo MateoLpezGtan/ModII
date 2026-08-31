@@ -1,11 +1,11 @@
 ---
 import BaseLayout from '@/layouts/base.astro';
-import ButtonsLayout from '@/layouts/buttons.astro';
+import WhatsApp from '@/components/Whatsapp.svelte';
 ---
 
 <BaseLayout>
   <main>
-    <ButtonsLayout />
+    <WhatsApp client:only="svelte" />
   </main>
 </BaseLayout>
 

@@ -56,7 +56,7 @@ app.post('/messages', async (c) => {
 
 serve({
     fetch: app.fetch,
-    port: 3000
+    port: 3012
 })
 
-console.log('API running on http://localhost:3000')
+console.log('API running on http://localhost:3012')
