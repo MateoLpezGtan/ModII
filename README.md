@@ -72,8 +72,6 @@ npm run dev
 
 Abre `http://localhost:4321`, escribe el número del cuidador y presiona una tecla del 1 al 9.
 
-> Para que el cliente encuentre la API, `<<completar: archivo o variable donde se define la URL de la API>>`.
-
 ## API
 
 | Método | Ruta | Descripción |
